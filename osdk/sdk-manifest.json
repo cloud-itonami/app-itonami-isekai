@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-isekai-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiIsekai",
+  "ontologySha256": "07142731cd4e34be143f42e1dbcce62b6126b0956672dd85048f5ea98cd6152c",
+  "ontologyMetadataSha256": "450b4aaf9b08ec96cd28626c59f773341f89b2c63f8cb2b44a27415415bda0bc",
+  "sdkTreeSha256": "748744016e02ca65c688f13de7c035a4a831ab2f01fec8514f9a6dd32c25aa49",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8e763adc142e8ef4b035f91d327c490ee35f0de07fb9253666d730ba82d1f8da"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e70caa2498e167e8d42aad6d688d425ac9de30bc054cccc097e3081c6932a7c7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7b31269588d70e13e4ceeb52a9fea85e829898fa2a714ffd5b8994a635373d47"
+    },
+    {
+      "path": "sdk/ontology/actions/activateHeightmapColor.ts",
+      "sha256": "fa2ba1b25b36e39ac16aad1646547d6a774fc31ab3da347af7a95525c2ec04b0"
+    },
+    {
+      "path": "sdk/ontology/actions/generateSceneDefinition.ts",
+      "sha256": "662ed226d5fef5b2d9dfbbf48cc28eb2d62cb712e08b8c083a43332af53de976"
+    },
+    {
+      "path": "sdk/ontology/actions/runPlaytestIteration.ts",
+      "sha256": "976531c238f6128f6df8b40240c4dedb21ad9f779b09ba19b2bf23670784f92a"
+    },
+    {
+      "path": "sdk/ontology/actions/streamVoxelChunk.ts",
+      "sha256": "3970db54c644989bf0a5fcbbb687cead542b169683f1319d71f3418a5f4fe0e0"
+    },
+    {
+      "path": "sdk/ontology/actions/syncOmniverseConfig.ts",
+      "sha256": "c09613829a8e245431b59df891931f7ff7cf260260944bef97e367eac6dc8874"
+    },
+    {
+      "path": "sdk/ontology/actions/tickDecField.ts",
+      "sha256": "d4e883107a938999a7bb3d0651dcca603a2ce7454c5a1ea4515a3eb0783e1bee"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ad4e5d592287d87ed6e197d53b144fe8b4da4ba208828c74402ae9d8daae27fd"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "64edbdb9495c1c816465280d317f9d89cb720aaac7cb0e524dd816df26e28116"
+    },
+    {
+      "path": "sdk/ontology/objects/DecField.ts",
+      "sha256": "da5d3008c602cabb236e520ce8cbf798ae39d95503a468d0322053c1efa5a866"
+    },
+    {
+      "path": "sdk/ontology/objects/HeightmapColor.ts",
+      "sha256": "69e835fec873743c489218de948a0a544b8aa18e07634adef3eaf6c23dc44fbd"
+    },
+    {
+      "path": "sdk/ontology/objects/OmniverseConfig.ts",
+      "sha256": "88afe24e4213973dba0c7141c7b85b5ccab6d71ab18493518b38c5c9e4b8d916"
+    },
+    {
+      "path": "sdk/ontology/objects/PlaytestIteration.ts",
+      "sha256": "144c26d146818157da4bcfb0bbe2f9f0f885659e97e08271bc28ffbdfa570c41"
+    },
+    {
+      "path": "sdk/ontology/objects/SceneDefinition.ts",
+      "sha256": "b9ccddb8b2590b46314abd5fea294bd0fd87d8b6c965a21558020b8567fc46c7"
+    },
+    {
+      "path": "sdk/ontology/objects/VoxelChunk.ts",
+      "sha256": "4427d1735b6f9581be844685afaeac20e45e86c5073cc86d919c8b3f1535590c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
