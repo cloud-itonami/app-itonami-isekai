@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace streamVoxelChunk {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chunkIndex: {
-      displayName: 'ChunkIndex';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    chunkCoordinates: {
+      displayName: 'ChunkCoordinates';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    density: {
-      displayName: 'Density';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,29 +53,29 @@ export namespace streamVoxelChunk {
       nullable: false;
       type: 'string';
     };
-    originX: {
-      displayName: 'OriginX';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    originY: {
-      displayName: 'OriginY';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    originZ: {
-      displayName: 'OriginZ';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    streamed: {
-      displayName: 'Streamed';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    streamedAt: {
+      displayName: 'StreamedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,17 +89,23 @@ export namespace streamVoxelChunk {
       nullable: false;
       type: 'string';
     };
+    voxelDensity: {
+      displayName: 'VoxelDensity';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
   };
 
   /**
-   * Marks a voxel chunk as streamed to the render pipeline, triggering GPU adapter upload.
+   * Initiates streaming of a voxel chunk from the omniverse substrate into the active scene.
    */
   export interface Params {
-    readonly chunkIndex: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly chunkCoordinates: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly density?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,23 +115,25 @@ export namespace streamVoxelChunk {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly originX: ActionParam.PrimitiveType<'integer'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly originY: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly originZ?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly streamed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly streamedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly voxelDensity: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a voxel chunk as streamed to the render pipeline, triggering GPU adapter upload.
+     * Initiates streaming of a voxel chunk from the omniverse substrate into the active scene.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: streamVoxelChunk.Params,
@@ -140,30 +148,31 @@ export namespace streamVoxelChunk {
 }
 
 /**
- * Marks a voxel chunk as streamed to the render pipeline, triggering GPU adapter upload.
+ * Initiates streaming of a voxel chunk from the omniverse substrate into the active scene.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} chunkIndex
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} chunkCoordinates
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [density]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} originX
- * @param {ActionParam.PrimitiveType<"integer">} originY
- * @param {ActionParam.PrimitiveType<"integer">} [originZ]
- * @param {ActionParam.PrimitiveType<"boolean">} [streamed]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} streamedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} voxelDensity
  */
 export interface streamVoxelChunk extends ActionDefinition<streamVoxelChunk.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'streamVoxelChunk';
-    description: 'Marks a voxel chunk as streamed to the render pipeline, triggering GPU adapter upload.';
+    description: 'Initiates streaming of a voxel chunk from the omniverse substrate into the active scene.';
     displayName: 'Stream Voxel Chunk';
     modifiedEntities: {
       VoxelChunk: {

@@ -1,10 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VoxelChunk } from './VoxelChunk.js';
-import type { PlaytestIteration } from './PlaytestIteration.js';
 import type { HeightmapColor } from './HeightmapColor.js';
 import type { OmniverseConfig } from './OmniverseConfig.js';
+import type { PlaytestIteration } from './PlaytestIteration.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,33 +19,34 @@ import type {
 
 export namespace SceneDefinition {
   export type PropertyKeys =
-    | 'blueprintId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'generatedAt'
+    | 'generationSeed'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'renderReady'
+    | 'isValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sceneName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applyingHeightmapColor: $SingleLinkAccessor<HeightmapColor>;
-    readonly bridgingOmniverseConfig: $SingleLinkAccessor<OmniverseConfig>;
-    readonly evaluatingPlaytestIteration: $SingleLinkAccessor<PlaytestIteration>;
-    readonly voxelChunks: VoxelChunk.ObjectSet;
+    readonly boundOmniverseConfig: OmniverseConfig.ObjectSet;
+    readonly evaluatingPlaytestIterations: $SingleLinkAccessor<PlaytestIteration>;
+    readonly heightmapColors: HeightmapColor.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blueprintId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +80,33 @@ export namespace SceneDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'GenerationSeed'
+     */
+    readonly generationSeed: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'IsValid'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly isValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderReady'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renderReady: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +155,7 @@ export interface SceneDefinition extends $ObjectTypeDefinition {
     strictProps: SceneDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SceneDefinition';
-    description: 'An EDN-serialized scene configuration consumed by the scene generation and rendering pipeline.';
+    description: 'A declarative scene specification consumed by the omniverse renderer.';
     displayName: 'Scene Definition';
     icon: {
       type: 'blueprint';
@@ -152,16 +164,15 @@ export interface SceneDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applyingHeightmapColor: $ObjectMetadata.Link<HeightmapColor, false>;
-      bridgingOmniverseConfig: $ObjectMetadata.Link<OmniverseConfig, false>;
-      evaluatingPlaytestIteration: $ObjectMetadata.Link<PlaytestIteration, false>;
-      voxelChunks: $ObjectMetadata.Link<VoxelChunk, true>;
+      boundOmniverseConfig: $ObjectMetadata.Link<OmniverseConfig, true>;
+      evaluatingPlaytestIterations: $ObjectMetadata.Link<PlaytestIteration, false>;
+      heightmapColors: $ObjectMetadata.Link<HeightmapColor, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +181,9 @@ export interface SceneDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintId'
+       *   display name: 'CanonicalTargetId'
        */
-      blueprintId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface SceneDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GenerationSeed'
+       */
+      generationSeed: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'IsValid'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderReady'
+       *   display name: 'OntologyVerificationState'
        */
-      renderReady: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

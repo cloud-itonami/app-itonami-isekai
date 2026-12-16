@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DecField } from './DecField.js';
-import type { SceneDefinition } from './SceneDefinition.js';
+import type { HeightmapColor } from './HeightmapColor.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +20,47 @@ import type {
 
 export namespace VoxelChunk {
   export type PropertyKeys =
-    | 'chunkIndex'
+    | 'canonicalTargetId'
+    | 'chunkCoordinates'
     | 'createdAt'
-    | 'density'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originX'
-    | 'originY'
-    | 'originZ'
-    | 'streamed'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'streamedAt'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'voxelDensity';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly decFields: DecField.ObjectSet;
-    readonly referencingSceneDefinition: $SingleLinkAccessor<SceneDefinition>;
+    readonly renderingHeightmapColor: $SingleLinkAccessor<HeightmapColor>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChunkIndex'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chunkIndex: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChunkCoordinates'
+     */
+    readonly chunkCoordinates: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Density'
-     */
-    readonly density: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +88,27 @@ export namespace VoxelChunk {
     /**
      *   property status: active
      *
-     *   display name: 'OriginX'
+     *   display name: 'IsActive'
      */
-    readonly originX: $PropType['integer'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginY'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originY: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginZ'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly originZ: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Streamed'
+     *   display name: 'StreamedAt'
      */
-    readonly streamed: $PropType['boolean'] | undefined;
+    readonly streamedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +121,12 @@ export namespace VoxelChunk {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VoxelDensity'
+     */
+    readonly voxelDensity: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +157,7 @@ export interface VoxelChunk extends $ObjectTypeDefinition {
     strictProps: VoxelChunk.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VoxelChunk';
-    description: 'A spatial chunk of the voxel world produced by the voxel-world streaming kernel, representing a bounded region of the isekai terrain.';
+    description: 'A spatial chunk of the voxel world grid streamed from the omniverse substrate.';
     displayName: 'Voxel Chunk';
     icon: {
       type: 'blueprint';
@@ -155,14 +166,16 @@ export interface VoxelChunk extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       decFields: $ObjectMetadata.Link<DecField, true>;
-      referencingSceneDefinition: $ObjectMetadata.Link<SceneDefinition, false>;
+      renderingHeightmapColor: $ObjectMetadata.Link<HeightmapColor, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,21 +184,21 @@ export interface VoxelChunk extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChunkIndex'
+       *   display name: 'CanonicalTargetId'
        */
-      chunkIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChunkCoordinates'
+       */
+      chunkCoordinates: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Density'
-       */
-      density: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +226,27 @@ export interface VoxelChunk extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginX'
+       *   display name: 'IsActive'
        */
-      originX: $PropertyDef<'integer', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginY'
+       *   display name: 'OntologyVerificationState'
        */
-      originY: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginZ'
+       *   display name: 'RepositoryAnchorId'
        */
-      originZ: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Streamed'
+       *   display name: 'StreamedAt'
        */
-      streamed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      streamedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,6 +259,12 @@ export interface VoxelChunk extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VoxelDensity'
+       */
+      voxelDensity: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.VoxelChunk';
     status: 'ACTIVE';

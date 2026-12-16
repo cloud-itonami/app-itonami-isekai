@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-isekai
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isekaisceneontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-isekai")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 894)
+    (:md/sha256 "05a9a76c1e793a2607b891cda0918911230faf40524eae32f58ecfbe09124bf0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6452)
+    (:md/sha256 "268c239ff1de9bfeefddd89c94fded4b741d6eef8465cb83c3075749b3d25a90"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/playtest-coscientist/iteration-01.md")
+    (:md/role :doc)
+    (:md/bytes 5225)
+    (:md/sha256 "d10c8bbc182f4a19e95258f48e57bfcde9c08a4378feb48553a629c2faa219f8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/playtest-coscientist/iteration-02-categorical-wave.md")
+    (:md/role :doc)
+    (:md/bytes 11039)
+    (:md/sha256 "93523553946f9123f6ba70634f01bf1e06d09aa6aa3146c8630d0ef4ce84333e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/playtest-coscientist/iteration-03-colors-palette.md")
+    (:md/role :doc)
+    (:md/bytes 13384)
+    (:md/sha256 "437c84bf70398330352f80de969e092f300902546fbda16dbcbb6793fb4cdedf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/playtest-coscientist/kaizen-persona-baseline.md")
+    (:md/role :doc)
+    (:md/bytes 5635)
+    (:md/sha256 "365a3b020e3bbded8b781f0ba6befac9b85d33deb6f9fb7e02c70fc4f0130c44"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/playtest-coscientist/murakumo-run-01.md")
+    (:md/role :doc)
+    (:md/bytes 2140)
+    (:md/sha256 "87f88c42bdf70694b7b4f129ab9ca6b9c03bf9dd9a2d946aef069dffb4a14977"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/playtest-coscientist/nintendo-bar-baseline.md")
+    (:md/role :doc)
+    (:md/bytes 2214)
+    (:md/sha256 "7c700606a2c21335d1d6faa59e94ee788be82ca4a30312d329f62a0add94c12b"))
+
+)

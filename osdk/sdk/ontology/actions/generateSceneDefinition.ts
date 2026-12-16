@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateSceneDefinition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    blueprintId: {
-      displayName: 'BlueprintId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -44,8 +44,14 @@ export namespace generateSceneDefinition {
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    generationSeed: {
+      displayName: 'GenerationSeed';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,17 +59,23 @@ export namespace generateSceneDefinition {
       nullable: false;
       type: 'string';
     };
-    isicCode: {
-      displayName: 'IsicCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    renderReady: {
-      displayName: 'RenderReady';
+    isValid: {
+      displayName: 'IsValid';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sceneName: {
       displayName: 'SceneName';
@@ -86,10 +98,10 @@ export namespace generateSceneDefinition {
   };
 
   /**
-   * Invokes the gen_scene script to produce or regenerate a scene definition from blueprint and voxel data.
+   * Procedurally generates a new scene definition from heightmap color data and voxel parameters.
    */
   export interface Params {
-    readonly blueprintId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,13 +111,17 @@ export namespace generateSceneDefinition {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly generationSeed: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly renderReady?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sceneName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +133,7 @@ export namespace generateSceneDefinition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invokes the gen_scene script to produce or regenerate a scene definition from blueprint and voxel data.
+     * Procedurally generates a new scene definition from heightmap color data and voxel parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateSceneDefinition.Params,
@@ -132,21 +148,23 @@ export namespace generateSceneDefinition {
 }
 
 /**
- * Invokes the gen_scene script to produce or regenerate a scene definition from blueprint and voxel data.
+ * Procedurally generates a new scene definition from heightmap color data and voxel parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} blueprintId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
+ * @param {ActionParam.PrimitiveType<"integer">} generationSeed
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} isicCode
- * @param {ActionParam.PrimitiveType<"boolean">} [renderReady]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sceneName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace generateSceneDefinition {
 export interface generateSceneDefinition extends ActionDefinition<generateSceneDefinition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateSceneDefinition';
-    description: 'Invokes the gen_scene script to produce or regenerate a scene definition from blueprint and voxel data.';
+    description: 'Procedurally generates a new scene definition from heightmap color data and voxel parameters.';
     displayName: 'Generate Scene Definition';
     modifiedEntities: {
       SceneDefinition: {

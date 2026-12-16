@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace tickDecField {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    currentValue: {
-      displayName: 'CurrentValue';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,12 +41,6 @@ export namespace tickDecField {
       nullable: false;
       type: 'string';
     };
-    fieldKind: {
-      displayName: 'FieldKind';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     fieldType: {
       displayName: 'FieldType';
       multiplicity: false;
@@ -59,14 +53,32 @@ export namespace tickDecField {
       nullable: false;
       type: 'string';
     };
-    lastTick: {
-      displayName: 'LastTick';
+    lastTickAt: {
+      displayName: 'LastTickAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    resolution: {
-      displayName: 'Resolution';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scalarValue: {
+      displayName: 'ScalarValue';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    tickCount: {
+      displayName: 'TickCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -86,12 +98,12 @@ export namespace tickDecField {
   };
 
   /**
-   * Advances the DEC field simulation by one tick, updating the current value and last-tick timestamp.
+   * Advances the DEC field simulation by one tick, updating scalar values and edge couplings.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly currentValue?: ActionParam.PrimitiveType<'double'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +111,19 @@ export namespace tickDecField {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fieldKind: ActionParam.PrimitiveType<'string'>;
-
     readonly fieldType: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastTick?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastTickAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly resolution: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scalarValue: ActionParam.PrimitiveType<'double'>;
+
+    readonly tickCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace tickDecField {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advances the DEC field simulation by one tick, updating the current value and last-tick timestamp.
+     * Advances the DEC field simulation by one tick, updating scalar values and edge couplings.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: tickDecField.Params,
@@ -132,29 +148,31 @@ export namespace tickDecField {
 }
 
 /**
- * Advances the DEC field simulation by one tick, updating the current value and last-tick timestamp.
+ * Advances the DEC field simulation by one tick, updating scalar values and edge couplings.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [currentValue]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fieldKind
  * @param {ActionParam.PrimitiveType<"string">} fieldType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastTick]
- * @param {ActionParam.PrimitiveType<"integer">} resolution
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastTickAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} scalarValue
+ * @param {ActionParam.PrimitiveType<"integer">} tickCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface tickDecField extends ActionDefinition<tickDecField.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'tickDecField';
-    description: 'Advances the DEC field simulation by one tick, updating the current value and last-tick timestamp.';
+    description: 'Advances the DEC field simulation by one tick, updating scalar values and edge couplings.';
     displayName: 'Tick DEC Field';
     modifiedEntities: {
       DecField: {
