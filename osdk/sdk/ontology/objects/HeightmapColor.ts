@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SceneDefinition } from './SceneDefinition.js';
+import type { VoxelChunk } from './VoxelChunk.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,33 @@ import type {
 
 export namespace HeightmapColor {
   export type PropertyKeys =
-    | 'active'
+    | 'canonicalTargetId'
     | 'colorHex'
     | 'createdAt'
     | 'egressPermitted'
+    | 'elevationValue'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'maxElevation'
-    | 'minElevation'
-    | 'paletteName'
+    | 'isGenerated'
+    | 'ontologyVerificationState'
+    | 'paletteIndex'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly appliedSceneDefinitions: SceneDefinition.ObjectSet;
+    readonly referencingSceneDefinition: $SingleLinkAccessor<SceneDefinition>;
+    readonly renderedVoxelChunks: VoxelChunk.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +66,12 @@ export namespace HeightmapColor {
     /**
      *   property status: active
      *
+     *   display name: 'ElevationValue'
+     */
+    readonly elevationValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -80,21 +90,27 @@ export namespace HeightmapColor {
     /**
      *   property status: active
      *
-     *   display name: 'MaxElevation'
+     *   display name: 'IsGenerated'
      */
-    readonly maxElevation: $PropType['double'] | undefined;
+    readonly isGenerated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinElevation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly minElevation: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaletteName'
+     *   display name: 'PaletteIndex'
      */
-    readonly paletteName: $PropType['string'] | undefined;
+    readonly paletteIndex: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +153,7 @@ export interface HeightmapColor extends $ObjectTypeDefinition {
     strictProps: HeightmapColor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HeightmapColor';
-    description: 'A heightmap-derived color mapping used to assign terrain colors based on elevation bands.';
+    description: 'Terrain heightmap with associated color palette data for scene rendering.';
     displayName: 'Heightmap Color';
     icon: {
       type: 'blueprint';
@@ -146,13 +162,14 @@ export interface HeightmapColor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedSceneDefinitions: $ObjectMetadata.Link<SceneDefinition, true>;
+      referencingSceneDefinition: $ObjectMetadata.Link<SceneDefinition, false>;
+      renderedVoxelChunks: $ObjectMetadata.Link<VoxelChunk, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +178,9 @@ export interface HeightmapColor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +202,12 @@ export interface HeightmapColor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ElevationValue'
+       */
+      elevationValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -203,21 +226,27 @@ export interface HeightmapColor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxElevation'
+       *   display name: 'IsGenerated'
        */
-      maxElevation: $PropertyDef<'double', 'nullable', 'single'>;
+      isGenerated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinElevation'
+       *   display name: 'OntologyVerificationState'
        */
-      minElevation: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaletteName'
+       *   display name: 'PaletteIndex'
        */
-      paletteName: $PropertyDef<'string', 'nullable', 'single'>;
+      paletteIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

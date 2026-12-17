@@ -17,16 +17,18 @@ import type {
 
 export namespace DecField {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentValue'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fieldKind'
     | 'fieldType'
     | 'governanceStatus'
-    | 'lastTick'
-    | 'resolution'
+    | 'lastTickAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scalarValue'
+    | 'tickCount'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,15 +40,15 @@ export namespace DecField {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrentValue'
+     *   display name: 'CreatedAt'
      */
-    readonly currentValue: $PropType['double'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +70,6 @@ export namespace DecField {
     /**
      *   property status: active
      *
-     *   display name: 'FieldKind'
-     */
-    readonly fieldKind: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'FieldType'
      */
     readonly fieldType: $PropType['string'] | undefined;
@@ -86,15 +82,33 @@ export namespace DecField {
     /**
      *   property status: active
      *
-     *   display name: 'LastTick'
+     *   display name: 'LastTickAt'
      */
-    readonly lastTick: $PropType['timestamp'] | undefined;
+    readonly lastTickAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Resolution'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resolution: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScalarValue'
+     */
+    readonly scalarValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TickCount'
+     */
+    readonly tickCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface DecField extends $ObjectTypeDefinition {
     strictProps: DecField.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DecField';
-    description: 'A Discrete Element Continuum scalar, edge, or face field used in the per-frame simulation tick (heat, moisture, wind, EM).';
+    description: 'A discrete element continuum field (heat, moisture, wind, or EM) coupled to voxel state.';
     displayName: 'DEC Field';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface DecField extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       containingVoxelChunk: $ObjectMetadata.Link<VoxelChunk, false>;
@@ -161,15 +175,15 @@ export interface DecField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrentValue'
+       *   display name: 'CreatedAt'
        */
-      currentValue: $PropertyDef<'double', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +205,6 @@ export interface DecField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FieldKind'
-       */
-      fieldKind: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'FieldType'
        */
       fieldType: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +217,33 @@ export interface DecField extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastTick'
+       *   display name: 'LastTickAt'
        */
-      lastTick: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastTickAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resolution'
+       *   display name: 'OntologyVerificationState'
        */
-      resolution: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScalarValue'
+       */
+      scalarValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TickCount'
+       */
+      tickCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

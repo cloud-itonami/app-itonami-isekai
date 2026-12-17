@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-heightmap-color": {
       "apiName": "activate-heightmap-color",
-      "description": "Toggles the active state of a heightmap color band, applying it to the scene's terrain rendering.",
+      "description": "Sets the specified heightmap color entry as the active palette selection for rendering.",
       "displayName": "Activate Heightmap Color",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "active": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Active",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -26,7 +26,7 @@
           },
           "description": "",
           "displayName": "ColorHex",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -44,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "elevationValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ElevationValue",
           "required": true,
           "typeClasses": []
         },
@@ -118,31 +127,40 @@
             }
           }
         },
-        "maxElevation": {
+        "isGenerated": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "MaxElevation",
-          "required": true,
+          "displayName": "IsGenerated",
+          "required": false,
           "typeClasses": []
         },
-        "minElevation": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MinElevation",
-          "required": true,
-          "typeClasses": []
-        },
-        "paletteName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PaletteName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "paletteIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PaletteIndex",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "generate-scene-definition": {
       "apiName": "generate-scene-definition",
-      "description": "Invokes the gen_scene script to produce or regenerate a scene definition from blueprint and voxel data.",
+      "description": "Procedurally generates a new scene definition from heightmap color data and voxel parameters.",
       "displayName": "Generate Scene Definition",
       "operations": [
         {
@@ -178,13 +196,13 @@
         }
       ],
       "parameters": {
-        "blueprintId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BlueprintId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -247,7 +265,16 @@
           },
           "description": "",
           "displayName": "GeneratedAt",
-          "required": false,
+          "required": true,
+          "typeClasses": []
+        },
+        "generationSeed": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "GenerationSeed",
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -285,21 +312,30 @@
             }
           }
         },
-        "isicCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IsicCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "renderReady": {
+        "isValid": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "RenderReady",
+          "displayName": "IsValid",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +372,7 @@
     },
     "run-playtest-iteration": {
       "apiName": "run-playtest-iteration",
-      "description": "Executes a single playtest iteration against the current scene, computing vision score and tuning delta.",
+      "description": "Executes a playtest iteration against the current scene definition and records vision scores.",
       "displayName": "Run Playtest Iteration",
       "operations": [
         {
@@ -345,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -369,6 +414,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExecutedAt",
           "required": true,
           "typeClasses": []
         },
@@ -434,6 +488,15 @@
             }
           }
         },
+        "isApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
         "iterationNumber": {
           "dataType": {
             "type": "integer"
@@ -443,31 +506,22 @@
           "required": true,
           "typeClasses": []
         },
-        "outcome": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Outcome",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "runAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RunAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "tuningDelta": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TuningDelta",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +557,7 @@
     },
     "stream-voxel-chunk": {
       "apiName": "stream-voxel-chunk",
-      "description": "Marks a voxel chunk as streamed to the render pipeline, triggering GPU adapter upload.",
+      "description": "Initiates streaming of a voxel chunk from the omniverse substrate into the active scene.",
       "displayName": "Stream Voxel Chunk",
       "operations": [
         {
@@ -512,12 +566,21 @@
         }
       ],
       "parameters": {
-        "chunkIndex": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ChunkIndex",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chunkCoordinates": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChunkCoordinates",
           "required": true,
           "typeClasses": []
         },
@@ -528,15 +591,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "density": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Density",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -619,40 +673,40 @@
             }
           }
         },
-        "originX": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "OriginX",
-          "required": true,
-          "typeClasses": []
-        },
-        "originY": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "OriginY",
-          "required": true,
-          "typeClasses": []
-        },
-        "originZ": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "OriginZ",
-          "required": false,
-          "typeClasses": []
-        },
-        "streamed": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Streamed",
+          "displayName": "IsActive",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "streamedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StreamedAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -672,6 +726,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "voxelDensity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "VoxelDensity",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.stream-voxel-chunk",
@@ -679,7 +742,7 @@
     },
     "sync-omniverse-config": {
       "apiName": "sync-omniverse-config",
-      "description": "Synchronizes the Omniverse configuration with the native PhysX/USD substrate, updating the last-sync timestamp.",
+      "description": "Pushes the current configuration state to the Omniverse/PhysX/USD facade.",
       "displayName": "Sync Omniverse Config",
       "operations": [
         {
@@ -688,6 +751,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "configVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConfigVersion",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,21 +858,12 @@
             }
           }
         },
-        "gpuAdapter": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GpuAdapter",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastSync": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastSync",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -804,6 +876,24 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "syncedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SyncedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -811,15 +901,6 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "usdPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UsdPath",
-          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -837,7 +918,7 @@
     },
     "tick-dec-field": {
       "apiName": "tick-dec-field",
-      "description": "Advances the DEC field simulation by one tick, updating the current value and last-tick timestamp.",
+      "description": "Advances the DEC field simulation by one tick, updating scalar values and edge couplings.",
       "displayName": "Tick DEC Field",
       "operations": [
         {
@@ -846,6 +927,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -853,15 +943,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "currentValue": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CurrentValue",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -908,15 +989,6 @@
               }
             }
           }
-        },
-        "fieldKind": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FieldKind",
-          "required": true,
-          "typeClasses": []
         },
         "fieldType": {
           "dataType": {
@@ -962,21 +1034,48 @@
             }
           }
         },
-        "lastTick": {
+        "lastTickAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastTick",
+          "displayName": "LastTickAt",
           "required": false,
           "typeClasses": []
         },
-        "resolution": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scalarValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ScalarValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "tickCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "Resolution",
+          "displayName": "TickCount",
           "required": true,
           "typeClasses": []
         },
@@ -1005,117 +1104,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-isekai under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DecField": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1137,7 +1228,7 @@
         "aliases": [],
         "apiName": "DecField",
         "datasources": [],
-        "description": "A Discrete Element Continuum scalar, edge, or face field used in the per-frame simulation tick (heat, moisture, wind, EM).",
+        "description": "A discrete element continuum field (heat, moisture, wind, or EM) coupled to voxel state.",
         "displayName": "DEC Field",
         "icon": {
           "color": "#2D72D2",
@@ -1147,24 +1238,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.DecField.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DecField.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currentValue": {
+          "createdAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "CurrentValue",
-            "rid": "ri.DecField.currentValue",
+            "displayName": "CreatedAt",
+            "rid": "ri.DecField.createdAt",
             "status": {
               "type": "active"
             },
@@ -1207,18 +1298,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fieldKind": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FieldKind",
-            "rid": "ri.DecField.fieldKind",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "fieldType": {
             "dataType": {
               "type": "string"
@@ -1243,24 +1322,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastTick": {
+          "lastTickAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastTick",
-            "rid": "ri.DecField.lastTick",
+            "displayName": "LastTickAt",
+            "rid": "ri.DecField.lastTickAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resolution": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DecField.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DecField.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scalarValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ScalarValue",
+            "rid": "ri.DecField.scalarValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tickCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "Resolution",
-            "rid": "ri.DecField.resolution",
+            "displayName": "TickCount",
+            "rid": "ri.DecField.tickCount",
             "status": {
               "type": "active"
             },
@@ -1301,7 +1416,7 @@
     "HeightmapColor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,11 +1425,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "appliedSceneDefinitions",
-          "cardinality": "MANY",
-          "displayName": "appliedSceneDefinitions",
-          "linkTypeRid": "ri.HeightmapColor.heightmap-color-applied-to-scene-definition.SceneDefinition",
+          "apiName": "referencingSceneDefinition",
+          "cardinality": "ONE",
+          "displayName": "referencingSceneDefinition",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SceneDefinition.scene-definition-references-heightmap-color.HeightmapColor",
           "objectTypeApiName": "SceneDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "renderedVoxelChunks",
+          "cardinality": "MANY",
+          "displayName": "renderedVoxelChunks",
+          "linkTypeRid": "ri.HeightmapColor.voxel-chunk-rendered-by-heightmap-color.VoxelChunk",
+          "objectTypeApiName": "VoxelChunk",
           "status": "ACTIVE"
         }
       ],
@@ -1322,7 +1446,7 @@
         "aliases": [],
         "apiName": "HeightmapColor",
         "datasources": [],
-        "description": "A heightmap-derived color mapping used to assign terrain colors based on elevation bands.",
+        "description": "Terrain heightmap with associated color palette data for scene rendering.",
         "displayName": "Heightmap Color",
         "icon": {
           "color": "#2D72D2",
@@ -1332,12 +1456,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "active": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Active",
-            "rid": "ri.HeightmapColor.active",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HeightmapColor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1380,6 +1504,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "elevationValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ElevationValue",
+            "rid": "ri.HeightmapColor.elevationValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1416,36 +1552,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxElevation": {
+          "isGenerated": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "MaxElevation",
-            "rid": "ri.HeightmapColor.maxElevation",
+            "displayName": "IsGenerated",
+            "rid": "ri.HeightmapColor.isGenerated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "minElevation": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MinElevation",
-            "rid": "ri.HeightmapColor.minElevation",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "paletteName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PaletteName",
-            "rid": "ri.HeightmapColor.paletteName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HeightmapColor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "paletteIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PaletteIndex",
+            "rid": "ri.HeightmapColor.paletteIndex",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HeightmapColor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1486,7 +1634,7 @@
     "OmniverseConfig": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1495,10 +1643,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "bridgedSceneDefinitions",
-          "cardinality": "MANY",
-          "displayName": "bridgedSceneDefinitions",
-          "linkTypeRid": "ri.OmniverseConfig.omniverse-config-bridges-scene-definition.SceneDefinition",
+          "apiName": "referencingSceneDefinitions",
+          "cardinality": "ONE",
+          "displayName": "referencingSceneDefinitions",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SceneDefinition.scene-definition-bound-to-omniverse-config.OmniverseConfig",
           "objectTypeApiName": "SceneDefinition",
           "status": "ACTIVE"
         }
@@ -1507,7 +1656,7 @@
         "aliases": [],
         "apiName": "OmniverseConfig",
         "datasources": [],
-        "description": "Configuration record for the Omniverse/PhysX/USD facade integration, bridging portable kernels to native simulation substrate.",
+        "description": "Synchronized configuration state for the Omniverse/PhysX/USD facade.",
         "displayName": "Omniverse Configuration",
         "icon": {
           "color": "#2D72D2",
@@ -1517,6 +1666,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OmniverseConfig.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "configVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConfigVersion",
+            "rid": "ri.OmniverseConfig.configVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1577,24 +1750,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gpuAdapter": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GpuAdapter",
-            "rid": "ri.OmniverseConfig.gpuAdapter",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastSync": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastSync",
-            "rid": "ri.OmniverseConfig.lastSync",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OmniverseConfig.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1613,24 +1774,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "updatedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "UpdatedAt",
-            "rid": "ri.OmniverseConfig.updatedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OmniverseConfig.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "usdPath": {
+          "syncedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "UsdPath",
-            "rid": "ri.OmniverseConfig.usdPath",
+            "displayName": "SyncedAt",
+            "rid": "ri.OmniverseConfig.syncedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.OmniverseConfig.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1659,7 +1832,7 @@
     "PlaytestIteration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1680,7 +1853,7 @@
         "aliases": [],
         "apiName": "PlaytestIteration",
         "datasources": [],
-        "description": "A single iteration of the coscientist playtest loop, capturing tuning parameters, vision scores, and outcome metrics.",
+        "description": "A tracked iteration of playtesting with vision-score and tuning results.",
         "displayName": "Playtest Iteration",
         "icon": {
           "color": "#2D72D2",
@@ -1690,6 +1863,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PlaytestIteration.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1726,6 +1911,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "executedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExecutedAt",
+            "rid": "ri.PlaytestIteration.executedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1750,6 +1947,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsApproved",
+            "rid": "ri.PlaytestIteration.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "iterationNumber": {
             "dataType": {
               "type": "integer"
@@ -1762,36 +1971,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outcome": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Outcome",
-            "rid": "ri.PlaytestIteration.outcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PlaytestIteration.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RunAt",
-            "rid": "ri.PlaytestIteration.runAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tuningDelta": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TuningDelta",
-            "rid": "ri.PlaytestIteration.tuningDelta",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PlaytestIteration.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1844,7 +2041,7 @@
     "SceneDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1853,38 +2050,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "voxelChunks",
+          "apiName": "heightmapColors",
           "cardinality": "MANY",
-          "displayName": "voxelChunks",
-          "linkTypeRid": "ri.SceneDefinition.scene-definition-references-voxel-chunk.VoxelChunk",
-          "objectTypeApiName": "VoxelChunk",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "evaluatingPlaytestIteration",
-          "cardinality": "ONE",
-          "displayName": "evaluatingPlaytestIteration",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PlaytestIteration.playtest-iteration-evaluates-scene-definition.SceneDefinition",
-          "objectTypeApiName": "PlaytestIteration",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "applyingHeightmapColor",
-          "cardinality": "ONE",
-          "displayName": "applyingHeightmapColor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HeightmapColor.heightmap-color-applied-to-scene-definition.SceneDefinition",
+          "displayName": "heightmapColors",
+          "linkTypeRid": "ri.SceneDefinition.scene-definition-references-heightmap-color.HeightmapColor",
           "objectTypeApiName": "HeightmapColor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "bridgingOmniverseConfig",
-          "cardinality": "ONE",
-          "displayName": "bridgingOmniverseConfig",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OmniverseConfig.omniverse-config-bridges-scene-definition.SceneDefinition",
+          "apiName": "boundOmniverseConfig",
+          "cardinality": "MANY",
+          "displayName": "boundOmniverseConfig",
+          "linkTypeRid": "ri.SceneDefinition.scene-definition-bound-to-omniverse-config.OmniverseConfig",
           "objectTypeApiName": "OmniverseConfig",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "evaluatingPlaytestIterations",
+          "cardinality": "ONE",
+          "displayName": "evaluatingPlaytestIterations",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PlaytestIteration.playtest-iteration-evaluates-scene-definition.SceneDefinition",
+          "objectTypeApiName": "PlaytestIteration",
           "status": "ACTIVE"
         }
       ],
@@ -1892,7 +2079,7 @@
         "aliases": [],
         "apiName": "SceneDefinition",
         "datasources": [],
-        "description": "An EDN-serialized scene configuration consumed by the scene generation and rendering pipeline.",
+        "description": "A declarative scene specification consumed by the omniverse renderer.",
         "displayName": "Scene Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1902,12 +2089,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "blueprintId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BlueprintId",
-            "rid": "ri.SceneDefinition.blueprintId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SceneDefinition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1974,6 +2161,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "generationSeed": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GenerationSeed",
+            "rid": "ri.SceneDefinition.generationSeed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1986,24 +2185,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicCode": {
+          "isValid": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "IsicCode",
-            "rid": "ri.SceneDefinition.isicCode",
+            "displayName": "IsValid",
+            "rid": "ri.SceneDefinition.isValid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderReady": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RenderReady",
-            "rid": "ri.SceneDefinition.renderReady",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SceneDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SceneDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2056,7 +2267,7 @@
     "VoxelChunk": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2073,12 +2284,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "referencingSceneDefinition",
+          "apiName": "renderingHeightmapColor",
           "cardinality": "ONE",
-          "displayName": "referencingSceneDefinition",
+          "displayName": "renderingHeightmapColor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SceneDefinition.scene-definition-references-voxel-chunk.VoxelChunk",
-          "objectTypeApiName": "SceneDefinition",
+          "linkTypeRid": "ri.HeightmapColor.voxel-chunk-rendered-by-heightmap-color.VoxelChunk",
+          "objectTypeApiName": "HeightmapColor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isekai-scene-ontology-to-repository-anchor.VoxelChunk",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.isekai-scene-ontology-to-canonical-parent.VoxelChunk",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2086,7 +2315,7 @@
         "aliases": [],
         "apiName": "VoxelChunk",
         "datasources": [],
-        "description": "A spatial chunk of the voxel world produced by the voxel-world streaming kernel, representing a bounded region of the isekai terrain.",
+        "description": "A spatial chunk of the voxel world grid streamed from the omniverse substrate.",
         "displayName": "Voxel Chunk",
         "icon": {
           "color": "#2D72D2",
@@ -2096,12 +2325,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chunkIndex": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ChunkIndex",
-            "rid": "ri.VoxelChunk.chunkIndex",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VoxelChunk.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chunkCoordinates": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ChunkCoordinates",
+            "rid": "ri.VoxelChunk.chunkCoordinates",
             "status": {
               "type": "active"
             },
@@ -2114,18 +2355,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.VoxelChunk.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "density": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Density",
-            "rid": "ri.VoxelChunk.density",
             "status": {
               "type": "active"
             },
@@ -2180,48 +2409,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originX": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "OriginX",
-            "rid": "ri.VoxelChunk.originX",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "originY": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "OriginY",
-            "rid": "ri.VoxelChunk.originY",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "originZ": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "OriginZ",
-            "rid": "ri.VoxelChunk.originZ",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "streamed": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Streamed",
-            "rid": "ri.VoxelChunk.streamed",
+            "displayName": "IsActive",
+            "rid": "ri.VoxelChunk.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VoxelChunk.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VoxelChunk.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "streamedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StreamedAt",
+            "rid": "ri.VoxelChunk.streamedAt",
             "status": {
               "type": "active"
             },
@@ -2251,6 +2480,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "voxelDensity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "VoxelDensity",
+            "rid": "ri.VoxelChunk.voxelDensity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.VoxelChunk",
@@ -2258,54 +2499,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isekaiSceneOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "isekaiSceneOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isekai-scene-ontology-to-repository-anchor.VoxelChunk",
+          "objectTypeApiName": "VoxelChunk",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isekaiSceneOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "isekaiSceneOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.isekai-scene-ontology-to-canonical-parent.VoxelChunk",
+          "objectTypeApiName": "VoxelChunk",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiIsekai",
-    "description": "Ontology for the portable computational kernels, voxel world state, DEC field simulation, and playtest instrumentation of the kami-app-isekai scene application.",
+    "description": "Ontology for the portable isekai world/scene application layer covering voxel terrain, DEC field simulation, scene definitions, omniverse configuration, and playtest iteration tracking.",
     "displayName": "Isekai Scene Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-isekai-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

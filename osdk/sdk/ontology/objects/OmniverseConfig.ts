@@ -17,23 +17,37 @@ import type {
 
 export namespace OmniverseConfig {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'configVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gpuAdapter'
-    | 'lastSync'
+    | 'ontologyVerificationState'
     | 'physXenabled'
+    | 'repositoryAnchorId'
+    | 'syncedAt'
     | 'updatedAt'
-    | 'usdPath'
     | 'validationDigest';
 
   export interface Links {
-    readonly bridgedSceneDefinitions: SceneDefinition.ObjectSet;
+    readonly referencingSceneDefinitions: $SingleLinkAccessor<SceneDefinition>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfigVersion'
+     */
+    readonly configVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +81,9 @@ export namespace OmniverseConfig {
     /**
      *   property status: active
      *
-     *   display name: 'GpuAdapter'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly gpuAdapter: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastSync'
-     */
-    readonly lastSync: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +93,21 @@ export namespace OmniverseConfig {
     /**
      *   property status: active
      *
-     *   display name: 'UpdatedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly updatedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UsdPath'
+     *   display name: 'SyncedAt'
      */
-    readonly usdPath: $PropType['string'] | undefined;
+    readonly syncedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface OmniverseConfig extends $ObjectTypeDefinition {
     strictProps: OmniverseConfig.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OmniverseConfig';
-    description: 'Configuration record for the Omniverse/PhysX/USD facade integration, bridging portable kernels to native simulation substrate.';
+    description: 'Synchronized configuration state for the Omniverse/PhysX/USD facade.';
     displayName: 'Omniverse Configuration';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,30 @@ export interface OmniverseConfig extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bridgedSceneDefinitions: $ObjectMetadata.Link<SceneDefinition, true>;
+      referencingSceneDefinitions: $ObjectMetadata.Link<SceneDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfigVersion'
+       */
+      configVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +210,9 @@ export interface OmniverseConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GpuAdapter'
+       *   display name: 'OntologyVerificationState'
        */
-      gpuAdapter: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastSync'
-       */
-      lastSync: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +222,21 @@ export interface OmniverseConfig extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UpdatedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UsdPath'
+       *   display name: 'SyncedAt'
        */
-      usdPath: $PropertyDef<'string', 'nullable', 'single'>;
+      syncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,15 +17,17 @@ import type {
 
 export namespace PlaytestIteration {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'executedAt'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isApproved'
     | 'iterationNumber'
-    | 'outcome'
-    | 'runAt'
-    | 'tuningDelta'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'visionScore';
@@ -35,6 +37,12 @@ export namespace PlaytestIteration {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +64,12 @@ export namespace PlaytestIteration {
     /**
      *   property status: active
      *
+     *   display name: 'ExecutedAt'
+     */
+    readonly executedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,27 +82,27 @@ export namespace PlaytestIteration {
     /**
      *   property status: active
      *
+     *   display name: 'IsApproved'
+     */
+    readonly isApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IterationNumber'
      */
     readonly iterationNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TuningDelta'
-     */
-    readonly tuningDelta: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface PlaytestIteration extends $ObjectTypeDefinition {
     strictProps: PlaytestIteration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PlaytestIteration';
-    description: 'A single iteration of the coscientist playtest loop, capturing tuning parameters, vision scores, and outcome metrics.';
+    description: 'A tracked iteration of playtesting with vision-score and tuning results.';
     displayName: 'Playtest Iteration';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface PlaytestIteration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       evaluatedSceneDefinitions: $ObjectMetadata.Link<SceneDefinition, true>;
@@ -158,6 +172,12 @@ export interface PlaytestIteration extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +199,12 @@ export interface PlaytestIteration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExecutedAt'
+       */
+      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,27 +217,27 @@ export interface PlaytestIteration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsApproved'
+       */
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IterationNumber'
        */
       iterationNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'OntologyVerificationState'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      runAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TuningDelta'
-       */
-      tuningDelta: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

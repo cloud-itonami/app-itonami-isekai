@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-isekai under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,23 @@ export const objVoxelChunk = defineObject({
   apiName: "VoxelChunk",
   displayName: "Voxel Chunk",
   pluralDisplayName: "Voxel Chunks",
-  description: "A spatial chunk of the voxel world produced by the voxel-world streaming kernel, representing a bounded region of the isekai terrain.",
+  description: "A spatial chunk of the voxel world grid streamed from the omniverse substrate.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    chunkIndex: int(),
-    originX: int(),
-    originY: int(),
-    originZ: int(),
-    density: dbl(),
-    streamed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    chunkCoordinates: str(),
+    voxelDensity: dbl(),
+    streamedAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,69 +154,23 @@ export const objDecField = defineObject({
   apiName: "DecField",
   displayName: "DEC Field",
   pluralDisplayName: "DEC Fields",
-  description: "A Discrete Element Continuum scalar, edge, or face field used in the per-frame simulation tick (heat, moisture, wind, EM).",
+  description: "A discrete element continuum field (heat, moisture, wind, or EM) coupled to voxel state.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     fieldType: str(),
-    fieldKind: str(),
-    resolution: int(),
-    currentValue: dbl(),
-    lastTick: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSceneDefinition = defineObject({
-  apiName: "SceneDefinition",
-  displayName: "Scene Definition",
-  pluralDisplayName: "Scene Definitions",
-  description: "An EDN-serialized scene configuration consumed by the scene generation and rendering pipeline.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sceneName: str(),
-    blueprintId: str(),
-    isicCode: str(),
-    generatedAt: ts(),
-    renderReady: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objPlaytestIteration = defineObject({
-  apiName: "PlaytestIteration",
-  displayName: "Playtest Iteration",
-  pluralDisplayName: "Playtest Iterations",
-  description: "A single iteration of the coscientist playtest loop, capturing tuning parameters, vision scores, and outcome metrics.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    iterationNumber: int(),
-    visionScore: dbl(),
-    tuningDelta: dbl(),
-    outcome: str(),
-    runAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    scalarValue: dbl(),
+    tickCount: int(),
+    lastTickAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +180,49 @@ export const objHeightmapColor = defineObject({
   apiName: "HeightmapColor",
   displayName: "Heightmap Color",
   pluralDisplayName: "Heightmap Colors",
-  description: "A heightmap-derived color mapping used to assign terrain colors based on elevation bands.",
+  description: "Terrain heightmap with associated color palette data for scene rendering.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    paletteName: str(),
-    minElevation: dbl(),
-    maxElevation: dbl(),
+    paletteIndex: int(),
+    elevationValue: dbl(),
     colorHex: str(),
-    active: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isGenerated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSceneDefinition = defineObject({
+  apiName: "SceneDefinition",
+  displayName: "Scene Definition",
+  pluralDisplayName: "Scene Definitions",
+  description: "A declarative scene specification consumed by the omniverse renderer.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sceneName: str(),
+    generationSeed: int(),
+    generatedAt: ts(),
+    isValid: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,20 +232,48 @@ export const objOmniverseConfig = defineObject({
   apiName: "OmniverseConfig",
   displayName: "Omniverse Configuration",
   pluralDisplayName: "Omniverse Configurations",
-  description: "Configuration record for the Omniverse/PhysX/USD facade integration, bridging portable kernels to native simulation substrate.",
+  description: "Synchronized configuration state for the Omniverse/PhysX/USD facade.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    usdPath: str(),
+    configVersion: str(),
+    syncedAt: ts(),
     physXenabled: bool(),
-    gpuAdapter: str(),
-    lastSync: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objPlaytestIteration = defineObject({
+  apiName: "PlaytestIteration",
+  displayName: "Playtest Iteration",
+  pluralDisplayName: "Playtest Iterations",
+  description: "A tracked iteration of playtesting with vision-score and tuning results.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    iterationNumber: int(),
+    visionScore: dbl(),
+    executedAt: ts(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -247,23 +302,46 @@ export const linkVoxelChunkContainsDecField = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSceneDefinitionReferencesVoxelChunk = defineLink({
-  apiName: "sceneDefinitionReferencesVoxelChunk",
+export const linkSceneDefinitionReferencesHeightmapColor = defineLink({
+  apiName: "sceneDefinitionReferencesHeightmapColor",
   one: {
     object: objSceneDefinition,
     metadata: {
-      apiName: "voxelChunks",
-      displayName: "voxelChunks",
-      pluralDisplayName: "voxelChunks",
+      apiName: "heightmapColors",
+      displayName: "heightmapColors",
+      pluralDisplayName: "heightmapColors",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objVoxelChunk,
+    object: objHeightmapColor,
     metadata: {
       apiName: "referencingSceneDefinition",
       displayName: "referencingSceneDefinition",
       pluralDisplayName: "referencingSceneDefinition",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSceneDefinitionBoundToOmniverseConfig = defineLink({
+  apiName: "sceneDefinitionBoundToOmniverseConfig",
+  one: {
+    object: objSceneDefinition,
+    metadata: {
+      apiName: "boundOmniverseConfig",
+      displayName: "boundOmniverseConfig",
+      pluralDisplayName: "boundOmniverseConfig",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOmniverseConfig,
+    metadata: {
+      apiName: "referencingSceneDefinitions",
+      displayName: "referencingSceneDefinitions",
+      pluralDisplayName: "referencingSceneDefinitions",
       visibility: "NORMAL",
     },
   },
@@ -284,72 +362,95 @@ export const linkPlaytestIterationEvaluatesSceneDefinition = defineLink({
   toMany: {
     object: objSceneDefinition,
     metadata: {
-      apiName: "evaluatingPlaytestIteration",
-      displayName: "evaluatingPlaytestIteration",
-      pluralDisplayName: "evaluatingPlaytestIteration",
+      apiName: "evaluatingPlaytestIterations",
+      displayName: "evaluatingPlaytestIterations",
+      pluralDisplayName: "evaluatingPlaytestIterations",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHeightmapColorAppliedToSceneDefinition = defineLink({
-  apiName: "heightmapColorAppliedToSceneDefinition",
+export const linkVoxelChunkRenderedByHeightmapColor = defineLink({
+  apiName: "voxelChunkRenderedByHeightmapColor",
   one: {
     object: objHeightmapColor,
     metadata: {
-      apiName: "appliedSceneDefinitions",
-      displayName: "appliedSceneDefinitions",
-      pluralDisplayName: "appliedSceneDefinitions",
+      apiName: "renderedVoxelChunks",
+      displayName: "renderedVoxelChunks",
+      pluralDisplayName: "renderedVoxelChunks",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSceneDefinition,
+    object: objVoxelChunk,
     metadata: {
-      apiName: "applyingHeightmapColor",
-      displayName: "applyingHeightmapColor",
-      pluralDisplayName: "applyingHeightmapColor",
+      apiName: "renderingHeightmapColor",
+      displayName: "renderingHeightmapColor",
+      pluralDisplayName: "renderingHeightmapColor",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkOmniverseConfigBridgesSceneDefinition = defineLink({
-  apiName: "omniverseConfigBridgesSceneDefinition",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isekaiSceneOntologyToRepositoryAnchor",
   one: {
-    object: objOmniverseConfig,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "bridgedSceneDefinitions",
-      displayName: "bridgedSceneDefinitions",
-      pluralDisplayName: "bridgedSceneDefinitions",
+      apiName: "isekaiSceneOntologyGovernedRecords",
+      displayName: "isekaiSceneOntologyGovernedRecords",
+      pluralDisplayName: "isekaiSceneOntologyGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSceneDefinition,
+    object: objVoxelChunk,
     metadata: {
-      apiName: "bridgingOmniverseConfig",
-      displayName: "bridgingOmniverseConfig",
-      pluralDisplayName: "bridgingOmniverseConfig",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "isekaiSceneOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "isekaiSceneOntologyDomainItems",
+      displayName: "isekaiSceneOntologyDomainItems",
+      pluralDisplayName: "isekaiSceneOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVoxelChunk,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionStreamVoxelChunk = defineCreateObjectAction({
   objectType: objVoxelChunk,
   apiName: "stream-voxel-chunk",
   displayName: "Stream Voxel Chunk",
-  description: "Marks a voxel chunk as streamed to the render pipeline, triggering GPU adapter upload.",
+  description: "Initiates streaming of a voxel chunk from the omniverse substrate into the active scene.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    chunkIndex: reqInt(),
-    originX: reqInt(),
-    originY: reqInt(),
+    chunkCoordinates: reqStr(),
+    voxelDensity: reqDbl(),
+    streamedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +463,13 @@ export const actionTickDecField = defineCreateObjectAction({
   objectType: objDecField,
   apiName: "tick-dec-field",
   displayName: "Tick DEC Field",
-  description: "Advances the DEC field simulation by one tick, updating the current value and last-tick timestamp.",
+  description: "Advances the DEC field simulation by one tick, updating scalar values and edge couplings.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     fieldType: reqStr(),
-    fieldKind: reqStr(),
-    resolution: reqInt(),
+    scalarValue: reqDbl(),
+    tickCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,51 +482,13 @@ export const actionGenerateSceneDefinition = defineCreateObjectAction({
   objectType: objSceneDefinition,
   apiName: "generate-scene-definition",
   displayName: "Generate Scene Definition",
-  description: "Invokes the gen_scene script to produce or regenerate a scene definition from blueprint and voxel data.",
+  description: "Procedurally generates a new scene definition from heightmap color data and voxel parameters.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     sceneName: reqStr(),
-    blueprintId: reqStr(),
-    isicCode: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunPlaytestIteration = defineCreateObjectAction({
-  objectType: objPlaytestIteration,
-  apiName: "run-playtest-iteration",
-  displayName: "Run Playtest Iteration",
-  description: "Executes a single playtest iteration against the current scene, computing vision score and tuning delta.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    iterationNumber: reqInt(),
-    visionScore: reqDbl(),
-    tuningDelta: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateHeightmapColor = defineCreateObjectAction({
-  objectType: objHeightmapColor,
-  apiName: "activate-heightmap-color",
-  displayName: "Activate Heightmap Color",
-  description: "Toggles the active state of a heightmap color band, applying it to the scene's terrain rendering.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    paletteName: reqStr(),
-    minElevation: reqDbl(),
-    maxElevation: reqDbl(),
+    generationSeed: reqInt(),
+    generatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -438,13 +501,51 @@ export const actionSyncOmniverseConfig = defineCreateObjectAction({
   objectType: objOmniverseConfig,
   apiName: "sync-omniverse-config",
   displayName: "Sync Omniverse Config",
-  description: "Synchronizes the Omniverse configuration with the native PhysX/USD substrate, updating the last-sync timestamp.",
+  description: "Pushes the current configuration state to the Omniverse/PhysX/USD facade.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    usdPath: reqStr(),
+    configVersion: reqStr(),
+    syncedAt: reqTs(),
     physXenabled: reqBool(),
-    gpuAdapter: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunPlaytestIteration = defineCreateObjectAction({
+  objectType: objPlaytestIteration,
+  apiName: "run-playtest-iteration",
+  displayName: "Run Playtest Iteration",
+  description: "Executes a playtest iteration against the current scene definition and records vision scores.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    iterationNumber: reqInt(),
+    visionScore: reqDbl(),
+    executedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateHeightmapColor = defineCreateObjectAction({
+  objectType: objHeightmapColor,
+  apiName: "activate-heightmap-color",
+  displayName: "Activate Heightmap Color",
+  description: "Sets the specified heightmap color entry as the active palette selection for rendering.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    paletteIndex: reqInt(),
+    elevationValue: reqDbl(),
+    colorHex: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

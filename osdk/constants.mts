@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.isekaisceneontology" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiIsekai" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Isekai Scene Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the portable computational kernels, voxel world state, DEC field simulation, and playtest instrumentation of the kami-app-isekai scene application." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the portable isekai world/scene application layer covering voxel terrain, DEC field simulation, scene definitions, omniverse configuration, and playtest iteration tracking." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isekaiSceneOntologyToRepositoryAnchor",
+    "fromObject": "VoxelChunk",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isekaiSceneOntologyToCanonicalParent",
+    "fromObject": "VoxelChunk",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
 export const SDK_PACKAGE_NAME = "@itonami/isekai-scene-ontology-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -19,10 +41,10 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "VoxelChunk": "entityId",
   "DecField": "entityId",
-  "SceneDefinition": "entityId",
-  "PlaytestIteration": "entityId",
   "HeightmapColor": "entityId",
-  "OmniverseConfig": "entityId"
+  "SceneDefinition": "entityId",
+  "OmniverseConfig": "entityId",
+  "PlaytestIteration": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "stream-voxel-chunk": {
@@ -37,16 +59,16 @@ export const ACTION_BINDINGS = {
     "objectType": "SceneDefinition",
     "primaryKey": "entityId"
   },
+  "sync-omniverse-config": {
+    "objectType": "OmniverseConfig",
+    "primaryKey": "entityId"
+  },
   "run-playtest-iteration": {
     "objectType": "PlaytestIteration",
     "primaryKey": "entityId"
   },
   "activate-heightmap-color": {
     "objectType": "HeightmapColor",
-    "primaryKey": "entityId"
-  },
-  "sync-omniverse-config": {
-    "objectType": "OmniverseConfig",
     "primaryKey": "entityId"
   }
 } as const;

@@ -6,66 +6,79 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-isekai")
   (:iri-base "https://itonami.cloud/ns/isekai-scene-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :isekai-scene-ontology/VoxelChunk
     (:extends [:kotoba/Resource])
-    (:implements [:isekai-scene-ontology/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :isekai-scene-ontology/entityId)
-    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/chunkIndex :isekai-scene-ontology/originX :isekai-scene-ontology/originY :isekai-scene-ontology/originZ :isekai-scene-ontology/density :isekai-scene-ontology/streamed])
-    (:invariant "Every VoxelChunk must have a unique chunkIndex and non-overlapping origin coordinates within the world grid.")
-    (:meaning "Aggregate root governing the spatial integrity and streaming lifecycle of all voxel chunks."))
+    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/chunkCoordinates :isekai-scene-ontology/voxelDensity :isekai-scene-ontology/streamedAt :isekai-scene-ontology/isActive])
+    (:invariant "All active VoxelChunks must share a consistent chunkCoordinates grid alignment and no two chunks may overlap.")
+    (:meaning "Aggregate root governing voxel chunk lifecycle and spatial coherence."))
 
   (class :isekai-scene-ontology/DecField
     (:extends [:kotoba/Resource])
-    (:implements [:isekai-scene-ontology/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :isekai-scene-ontology/entityId)
-    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/fieldType :isekai-scene-ontology/fieldKind :isekai-scene-ontology/resolution :isekai-scene-ontology/currentValue :isekai-scene-ontology/lastTick])
-    (:invariant "All DecField instances sharing a fieldKind must have identical resolution and be ticked within the same simulation frame.")
-    (:meaning "Per-frame simulation coordinator that advances scalar, edge, and face fields in lockstep."))
-
-  (class :isekai-scene-ontology/SceneDefinition
-    (:extends [:kotoba/Resource])
-    (:implements [:isekai-scene-ontology/DomainGovernedArtifact])
-    (:primary-key :isekai-scene-ontology/entityId)
-    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/sceneName :isekai-scene-ontology/blueprintId :isekai-scene-ontology/isicCode :isekai-scene-ontology/generatedAt :isekai-scene-ontology/renderReady])
-    (:invariant "A SceneDefinition must reference at least one VoxelChunk, and all referenced chunks must share the same blueprintId.")
-    (:meaning "Compositional boundary ensuring a SceneDefinition references only valid, non-streamed-out voxel chunks."))
-
-  (class :isekai-scene-ontology/PlaytestIteration
-    (:extends [:kotoba/Resource])
-    (:implements [:isekai-scene-ontology/DomainGovernedArtifact])
-    (:primary-key :isekai-scene-ontology/entityId)
-    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/iterationNumber :isekai-scene-ontology/visionScore :isekai-scene-ontology/tuningDelta :isekai-scene-ontology/outcome :isekai-scene-ontology/runAt])
-    (:invariant "PlaytestIteration iterationNumbers must be strictly monotonically increasing within any given evaluatedSceneDefinition.")
-    (:meaning "Sequencing controller for coscientist playtest iterations, enforcing monotonic iteration numbering."))
+    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/fieldType :isekai-scene-ontology/scalarValue :isekai-scene-ontology/tickCount :isekai-scene-ontology/lastTickAt])
+    (:invariant "scalarValue must remain within [-1.0, 1.0] after every tickDecField action execution.")
+    (:meaning "Ensures DEC field scalar values remain within physical bounds after each tick."))
 
   (class :isekai-scene-ontology/HeightmapColor
     (:extends [:kotoba/Resource])
-    (:implements [:isekai-scene-ontology/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :isekai-scene-ontology/entityId)
-    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/paletteName :isekai-scene-ontology/minElevation :isekai-scene-ontology/maxElevation :isekai-scene-ontology/colorHex :isekai-scene-ontology/active])
-    (:invariant "HeightmapColor bands within a single palette must not overlap in their minElevation/maxElevation ranges.")
-    (:meaning "Color band registry that maps elevation ranges to hex colors for heightmap rendering."))
+    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/paletteIndex :isekai-scene-ontology/elevationValue :isekai-scene-ontology/colorHex :isekai-scene-ontology/isGenerated])
+    (:invariant "A SceneDefinition with isValid=false must not be bound to any OmniverseConfig with egressPermitted=true.")
+    (:meaning "Guards scene definition admission between VALIDATE_ONLY and VALIDATE_AND_EXECUTE modes."))
+
+  (class :isekai-scene-ontology/SceneDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isekai-scene-ontology/entityId)
+    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/sceneName :isekai-scene-ontology/generationSeed :isekai-scene-ontology/generatedAt :isekai-scene-ontology/isValid])
+    (:invariant "isApproved may only be set to true when visionScore >= 0.75 and the associated SceneDefinition has isValid=true.")
+    (:meaning "Controls when a PlaytestIteration is eligible for promotion based on vision score thresholds."))
 
   (class :isekai-scene-ontology/OmniverseConfig
     (:extends [:kotoba/Resource])
-    (:implements [:isekai-scene-ontology/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :isekai-scene-ontology/entityId)
-    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/usdPath :isekai-scene-ontology/physXenabled :isekai-scene-ontology/gpuAdapter :isekai-scene-ontology/lastSync])
-    (:invariant "An OmniverseConfig must reference exactly one SceneDefinition, and physXEnabled must be true if and only if gpuAdapter is non-null.")
-    (:meaning "Integration boundary between portable clj-wgsl kernels and native Omniverse/PhysX/USD substrate."))
+    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/configVersion :isekai-scene-ontology/syncedAt :isekai-scene-ontology/physXenabled])
+    (:invariant "egressPermitted must be false by default and can only be set to true via an explicit sync-omniverse-config action with authorized parameters")
+    (:meaning "Enforces the green-cross ADR-2608130100 egress posture on all outbound data flows."))
+
+  (class :isekai-scene-ontology/PlaytestIteration
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isekai-scene-ontology/entityId)
+    (:required [:isekai-scene-ontology/entityId :isekai-scene-ontology/iterationNumber :isekai-scene-ontology/visionScore :isekai-scene-ontology/executedAt :isekai-scene-ontology/isApproved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A tracked iteration of playtesting with vision-score and tuning results."))
 
   (relation :isekai-scene-ontology/voxelChunkContainsDecField
     (:from :isekai-scene-ontology/VoxelChunk)
     (:to :isekai-scene-ontology/DecField)
     (:foreign-key :isekai-scene-ontology/entityId))
 
-  (relation :isekai-scene-ontology/sceneDefinitionReferencesVoxelChunk
+  (relation :isekai-scene-ontology/sceneDefinitionReferencesHeightmapColor
     (:from :isekai-scene-ontology/SceneDefinition)
-    (:to :isekai-scene-ontology/VoxelChunk)
+    (:to :isekai-scene-ontology/HeightmapColor)
+    (:foreign-key :isekai-scene-ontology/entityId))
+
+  (relation :isekai-scene-ontology/sceneDefinitionBoundToOmniverseConfig
+    (:from :isekai-scene-ontology/SceneDefinition)
+    (:to :isekai-scene-ontology/OmniverseConfig)
     (:foreign-key :isekai-scene-ontology/entityId))
 
   (relation :isekai-scene-ontology/playtestIterationEvaluatesSceneDefinition
@@ -73,50 +86,57 @@
     (:to :isekai-scene-ontology/SceneDefinition)
     (:foreign-key :isekai-scene-ontology/entityId))
 
-  (relation :isekai-scene-ontology/heightmapColorAppliedToSceneDefinition
+  (relation :isekai-scene-ontology/voxelChunkRenderedByHeightmapColor
     (:from :isekai-scene-ontology/HeightmapColor)
-    (:to :isekai-scene-ontology/SceneDefinition)
+    (:to :isekai-scene-ontology/VoxelChunk)
     (:foreign-key :isekai-scene-ontology/entityId))
 
-  (relation :isekai-scene-ontology/omniverseConfigBridgesSceneDefinition
-    (:from :isekai-scene-ontology/OmniverseConfig)
-    (:to :isekai-scene-ontology/SceneDefinition)
-    (:foreign-key :isekai-scene-ontology/entityId))
+  (cross-relation :isekai-scene-ontology/isekaiSceneOntologyToRepositoryAnchor
+    (:from :isekai-scene-ontology/VoxelChunk)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :isekai-scene-ontology/repositoryAnchorId))
+
+  (cross-relation :isekai-scene-ontology/isekaiSceneOntologyToCanonicalParent
+    (:from :isekai-scene-ontology/VoxelChunk)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :isekai-scene-ontology/canonicalTargetId))
 
   (action :isekai-scene-ontology/stream-voxel-chunk
     (:target :isekai-scene-ontology/VoxelChunk)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a voxel chunk as streamed to the render pipeline, triggering GPU adapter upload."))
+    (:meaning "Initiates streaming of a voxel chunk from the omniverse substrate into the active scene."))
 
   (action :isekai-scene-ontology/tick-dec-field
     (:target :isekai-scene-ontology/DecField)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Advances the DEC field simulation by one tick, updating the current value and last-tick timestamp."))
+    (:meaning "Advances the DEC field simulation by one tick, updating scalar values and edge couplings."))
 
   (action :isekai-scene-ontology/generate-scene-definition
     (:target :isekai-scene-ontology/SceneDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invokes the gen_scene script to produce or regenerate a scene definition from blueprint and voxel data."))
-
-  (action :isekai-scene-ontology/run-playtest-iteration
-    (:target :isekai-scene-ontology/PlaytestIteration)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Executes a single playtest iteration against the current scene, computing vision score and tuning delta."))
-
-  (action :isekai-scene-ontology/activate-heightmap-color
-    (:target :isekai-scene-ontology/HeightmapColor)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Toggles the active state of a heightmap color band, applying it to the scene's terrain rendering."))
+    (:meaning "Procedurally generates a new scene definition from heightmap color data and voxel parameters."))
 
   (action :isekai-scene-ontology/sync-omniverse-config
     (:target :isekai-scene-ontology/OmniverseConfig)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Synchronizes the Omniverse configuration with the native PhysX/USD substrate, updating the last-sync timestamp."))
+    (:meaning "Pushes the current configuration state to the Omniverse/PhysX/USD facade."))
+
+  (action :isekai-scene-ontology/run-playtest-iteration
+    (:target :isekai-scene-ontology/PlaytestIteration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a playtest iteration against the current scene definition and records vision scores."))
+
+  (action :isekai-scene-ontology/activate-heightmap-color
+    (:target :isekai-scene-ontology/HeightmapColor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the specified heightmap color entry as the active palette selection for rendering."))
 
 )
